@@ -61,6 +61,9 @@ public class ProductService {
             storeRepository.save(store);
             product=productRepository.save(product);
             inventoryService.addNewProduct(owner.getOwnerId(), product.getId(), quantity);
+            store.setNumProducts(productRepository.getTotalProductsByStoreId(product.getStoreId()));
+            store.setNumTotalItems(productRepository.getTotalItemsByStoreId(product.getStoreId()));
+            storeRepository.save(store);
 
             return productMapper.toProductResponse(product);
         }catch (ObjectOptimisticLockingFailureException e) {
@@ -96,6 +99,9 @@ public class ProductService {
 
 
         productRepository.save(updated);
+        store.setNumProducts(productRepository.getTotalProductsByStoreId(updated.getStoreId()));
+        store.setNumTotalItems(productRepository.getTotalItemsByStoreId(updated.getStoreId()));
+        storeRepository.save(store);
         String movement = inventoryService.restockQuantity(owner.getOwnerId(), productId, request.getExistence(), previousStock, updated.getExistence());
 
 
@@ -128,6 +134,9 @@ public class ProductService {
         Store store=storeRepository.findById(product.getStoreId()).orElseThrow();
         if(store.getOwnerId().equals(owner.getOwnerId())){
             productRepository.delete(product);
+            store.setNumProducts(productRepository.getTotalProductsByStoreId(product.getStoreId()));
+            store.setNumTotalItems(productRepository.getTotalItemsByStoreId(product.getStoreId()));
+            storeRepository.save(store);
             return true;
         }
         throw  new InvalidCredentials("Invalid credentials");

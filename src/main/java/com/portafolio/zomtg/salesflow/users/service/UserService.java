@@ -54,6 +54,7 @@ public class UserService {
         if (Role.OWNER.equals(user.getRole())) {
 
             user.setOwnerId(UUID.randomUUID());
+            user.setStoreId(null);
         }
 
         user=userRepository.save(user);
