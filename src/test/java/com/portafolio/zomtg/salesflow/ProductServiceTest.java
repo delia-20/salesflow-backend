@@ -19,6 +19,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
+import org.mockito.Mockito;
+import org.mockito.Spy;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
@@ -46,6 +48,7 @@ public class ProductServiceTest {
     UUID ownerId;
     UUID productId;
     UUID wrongOwnerId;
+
     ProductService productService;
     @Mock
     InventoryService inventoryService;
@@ -70,6 +73,7 @@ public class ProductServiceTest {
 
 
         productService= new ProductService(productRepository,userRepository,storeRepository,inventoryService,productMapper);
+//        Mockito.doNothing().when(productService).updateStoreData(Mockito.any(),Mockito.any());
     }
 
     @Test
@@ -101,7 +105,7 @@ public class ProductServiceTest {
         when(userRepository.findUserByUsername(username)).thenReturn(Optional.of(user));
         when(storeRepository.findById(storeId)).thenReturn(Optional.of(store));
         when(storeRepository.save(any(Store.class))).thenReturn(store);
-
+       //Mockito.doNothing().when(productService).updateStoreData(Mockito.any(),Mockito.any());
         when(productRepository.save(any(Product.class))).thenAnswer(invocationOnMock ->
         {
             Product result = invocationOnMock.getArgument(0);
@@ -118,9 +122,9 @@ public class ProductServiceTest {
 
 
         verify(userRepository,times(1)).findUserByUsername(username);
-        verify(storeRepository).save(any(Store.class));
+        verify(storeRepository,times(1)).save(any(Store.class));
         verify(inventoryService).addNewProduct(ownerId,productId,product.existence());
-        assertEquals(1,store.getNumProducts());
+          assertEquals(1,store.getNumProducts());
         assertEquals(3,savedProduct.getExistence());
         assertEquals("product",savedProduct.getName());
     }

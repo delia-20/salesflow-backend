@@ -61,14 +61,21 @@ public class ProductService {
             storeRepository.save(store);
             product=productRepository.save(product);
             inventoryService.addNewProduct(owner.getOwnerId(), product.getId(), quantity);
-            store.setNumProducts(productRepository.getTotalProductsByStoreId(product.getStoreId()));
-            store.setNumTotalItems(productRepository.getTotalItemsByStoreId(product.getStoreId()));
-            storeRepository.save(store);
+//            store.setNumProducts(productRepository.getTotalProductsByStoreId(product.getStoreId()));
+//            store.setNumTotalItems(productRepository.getTotalItemsByStoreId(product.getStoreId()));
+//            storeRepository.save(store);
+       //     updateStoreData(store,product.getStoreId());
 
             return productMapper.toProductResponse(product);
         }catch (ObjectOptimisticLockingFailureException e) {
             throw new BusinessOperationException("Not enough products");
         }
+    }
+
+    public void updateStoreData(Store store,UUID storeId){
+        store.setNumProducts(productRepository.getTotalProductsByStoreId(storeId));
+        store.setNumTotalItems(productRepository.getTotalItemsByStoreId(storeId));
+        storeRepository.save(store);
     }
 
 
@@ -99,9 +106,10 @@ public class ProductService {
 
 
         productRepository.save(updated);
-        store.setNumProducts(productRepository.getTotalProductsByStoreId(updated.getStoreId()));
-        store.setNumTotalItems(productRepository.getTotalItemsByStoreId(updated.getStoreId()));
-        storeRepository.save(store);
+//        store.setNumProducts(productRepository.getTotalProductsByStoreId(updated.getStoreId()));
+//        store.setNumTotalItems(productRepository.getTotalItemsByStoreId(updated.getStoreId()));
+//        storeRepository.save(store);
+        updateStoreData(store,updated.getStoreId());
         String movement = inventoryService.restockQuantity(owner.getOwnerId(), productId, request.getExistence(), previousStock, updated.getExistence());
 
 
@@ -134,9 +142,10 @@ public class ProductService {
         Store store=storeRepository.findById(product.getStoreId()).orElseThrow();
         if(store.getOwnerId().equals(owner.getOwnerId())){
             productRepository.delete(product);
-            store.setNumProducts(productRepository.getTotalProductsByStoreId(product.getStoreId()));
-            store.setNumTotalItems(productRepository.getTotalItemsByStoreId(product.getStoreId()));
-            storeRepository.save(store);
+//            store.setNumProducts(productRepository.getTotalProductsByStoreId(product.getStoreId()));
+//            store.setNumTotalItems(productRepository.getTotalItemsByStoreId(product.getStoreId()));
+//            storeRepository.save(store);
+            updateStoreData(store,product.getStoreId());
             return true;
         }
         throw  new InvalidCredentials("Invalid credentials");

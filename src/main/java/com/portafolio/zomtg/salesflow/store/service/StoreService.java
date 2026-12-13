@@ -2,6 +2,7 @@ package com.portafolio.zomtg.salesflow.store.service;
 
 import com.portafolio.zomtg.salesflow.exception.InvalidCredentials;
 import com.portafolio.zomtg.salesflow.exception.ObjectNotFound;
+import com.portafolio.zomtg.salesflow.products.repository.ProductRepository;
 import com.portafolio.zomtg.salesflow.store.dto.StoreRequest;
 import com.portafolio.zomtg.salesflow.store.dto.StoreResponse;
 import com.portafolio.zomtg.salesflow.store.entity.Store;
@@ -23,12 +24,15 @@ public class StoreService {
     StoreRepository storeRepository;
     UserRepository userRepository;
     StoreMapper storeMapper;
+    ProductRepository productRepository;
     private  final PasswordEncoder passwordEncoder=new BCryptPasswordEncoder();
     @Autowired
-    public void setStoreRepository(StoreRepository storeRepository, UserRepository userRepository, StoreMapper storeMapper) {
+    public void setStoreRepository(StoreRepository storeRepository, UserRepository userRepository, StoreMapper storeMapper, ProductRepository productRepository) {
         this.storeRepository = storeRepository;
         this.userRepository = userRepository;
         this.storeMapper = storeMapper;
+        this.productRepository = productRepository;
+
     }
 
     public StoreResponse saveStore(StoreRequest request, String username) {
@@ -69,8 +73,15 @@ public class StoreService {
         List<Store> result= storeRepository.findStoreByOwnerId(owner.getOwnerId());
         List<StoreResponse> responses= new ArrayList<StoreResponse>();
         for(Store store:result){
+            updateStoreData(store);
             responses.add(storeMapper.toStoreResponse(store));
         }
         return responses;
+    }
+
+    public void updateStoreData(Store store){
+        store.setNumProducts(productRepository.getTotalProductsByStoreId(store.getId()));
+        store.setNumTotalItems(productRepository.getTotalItemsByStoreId(store.getId()));
+        storeRepository.save(store);
     }
 }
