@@ -73,6 +73,7 @@ public class StoreService {
         List<Store> result= storeRepository.findStoreByOwnerId(owner.getOwnerId());
         List<StoreResponse> responses= new ArrayList<StoreResponse>();
         for(Store store:result){
+
             updateStoreData(store);
             responses.add(storeMapper.toStoreResponse(store));
         }
@@ -82,6 +83,7 @@ public class StoreService {
     public void updateStoreData(Store store){
         store.setNumProducts(productRepository.getTotalProductsByStoreId(store.getId()));
         store.setNumTotalItems(productRepository.getTotalItemsByStoreId(store.getId()));
+
         storeRepository.save(store);
     }
 }

@@ -91,9 +91,10 @@ public class ProductService {
         }
 
         if (request.getExistence() > 0) {
-            updated.setExistence(request.getExistence() + updated.getExistence());
-            store.setNumTotalItems(store.getNumTotalItems() + request.getExistence());
-            storeRepository.save(store);
+            //updated.setExistence(request.getExistence() + updated.getExistence());
+            updated.setExistence(request.getExistence());
+            //store.setNumTotalItems(store.getNumTotalItems() + request.getExistence());
+           // storeRepository.save(store);
         }
         if (request.getName() != null)
             updated.setName(request.getName());

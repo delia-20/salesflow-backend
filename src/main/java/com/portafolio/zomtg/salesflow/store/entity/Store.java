@@ -163,4 +163,10 @@ public class Store {
     public void setNumTotalItems(int numTotalItems) {
         this.numTotalItems = numTotalItems;
     }
+
+    @Override
+    public String toString() {
+        return "Store [id=" + id + ", name=" + name + ", description=" + description
+                + ", category=" + category +", numEmployees=" + numEmployees + ", numProducts=" + numProducts + ", numTotalItems=" + numTotalItems;
+    }
 }

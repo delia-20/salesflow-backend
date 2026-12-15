@@ -13,10 +13,10 @@ import java.util.UUID;
 public interface ProductRepository extends JpaRepository<Product, UUID> {
     List<Product> findByStoreId(UUID storeId);
 
-    @Query(value = "select count(*)  as total_products from products where id= :storeId" , nativeQuery = true)
+    @Query(value = "select count(*)  as total_products from products where store_id= :storeId" , nativeQuery = true)
     Integer getTotalProductsByStoreId(@Param("storeId")  UUID storeId);
 
-    @Query (value= "select sum(quantity) as total_items from products where id=:storeId ", nativeQuery = true)
+    @Query (value= "select Coalesce(sum(existence),0) as total_items from products where store_id=:storeId ", nativeQuery = true)
     Integer getTotalItemsByStoreId(@Param("storeId")  UUID storeId);
 
 
