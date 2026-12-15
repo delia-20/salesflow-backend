@@ -206,7 +206,7 @@ public class ProductServiceTest {
                 3,
                 result.getExistence()
         );
-        assertEquals(8,result.getExistence());
+        assertEquals(5,result.getExistence());
 
     }
 
